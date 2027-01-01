@@ -1129,6 +1129,7 @@ Amazon Now و Amazon Bazaar
     const v = document.querySelector('article.view:not([hidden])');
     if (v) return '#' + v.id;
     const on = document.querySelector('.nav a.on'), h = on ? on.getAttribute('href') : '';
+    if (h === '#work' && !document.getElementById('english-content').hidden) return '#english-content';
     return h && h !== '#home' ? h : '';
   };
   const sync = () => links.forEach(a => { if (!a.dataset.base) a.dataset.base = a.getAttribute('href'); a.setAttribute('href', a.dataset.base + spot()); });
