@@ -1105,6 +1105,8 @@ Amazon Now و Amazon Bazaar
     const h = location.hash.slice(1), n = ENG.includes(h) ? 1 : h === 'selected-work' ? 0 : -1;
     if (n < 0) return false;
     pick(n);
+    /* المتصفح يقفز بنفسه للعنوان في الرابط: هذا الهامش يخليه يوقف فوق التبويبين، مو تحتهما */
+    if (n === 1) { const m = panes[1].getBoundingClientRect().top - head.getBoundingClientRect().top + 28; [panes[1], document.getElementById('english')].forEach(e => { e.style.scrollMarginTop = Math.max(0, Math.round(m)) + 'px'; }); }
     const to = /^english-(wd|editorial)$/.test(h) ? document.getElementById(h) : head;
     requestAnimationFrame(() => to.scrollIntoView({ block: 'start', behavior: first ? 'instant' : 'auto' }));
     return true;
