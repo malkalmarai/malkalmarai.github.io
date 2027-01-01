@@ -526,7 +526,17 @@ img.zoom:focus-visible{outline:2px solid var(--red-t);outline-offset:4px}
 .es-d summary{cursor:pointer;margin-top:22px;font-weight:600;color:var(--ink);padding-block:8px}
 .es-d .es-qa:first-of-type{margin-top:14px}
 @media (max-width:760px){.es-two{grid-template-columns:1fr}}
-@media (max-width:359px){.nav{font-size:.74rem;gap:4px}}
+/* Work tabs: plain jump links without JavaScript, tabs with it */
+.tabs{display:flex;justify-content:center;gap:clamp(22px,6vw,44px);margin:clamp(22px,3.4vw,32px) auto 0;border-bottom:1px solid var(--rule);max-width:640px}
+.tabs a{position:relative;padding:10px 4px 12px;font-size:1.05rem;font-weight:500;line-height:1.5;color:var(--ink-2);text-decoration:none;white-space:nowrap;transition:color .2s}
+.tabs a:hover{color:var(--ink)}
+.tabs a::after{content:"";position:absolute;inset-inline:0;bottom:-1px;height:2px;border-radius:2px;background:var(--red);transform:scaleX(0);transition:transform .3s}
+.tabs a[aria-selected="true"]{color:var(--ink);font-weight:600}
+.tabs a[aria-selected="true"]::after{transform:none}
+.tab-h{font-size:clamp(1.35rem,3vw,1.75rem);font-weight:700;text-align:center;margin-top:56px}
+#work-h{scroll-margin-top:28px}
+#selected-work .w-note{margin-top:24px}
+@media (prefers-reduced-motion:reduce){.tabs a::after{transition:none}}
 </style>
 </head>
 <body>
@@ -578,7 +588,7 @@ img.zoom:focus-visible{outline:2px solid var(--red-t);outline-offset:4px}
 <a href="#about">About</a>
 <a href="#milestones">Milestones</a>
 <a href="#work">Work</a>
-<a href="#english">Samples</a>
+
 <a href="#contact">Contact</a>
 </nav>
 <div class="top-end"><div aria-label="Language" class="lang" role="group"><a href="../" hreflang="ar" lang="ar">AR<span class="sr" lang="ar"> العربية</span></a><span aria-hidden="true" class="lang-sep">|</span><a aria-current="page" href="./" hreflang="en">EN<span class="sr"> English</span></a></div>
@@ -647,7 +657,10 @@ img.zoom:focus-visible{outline:2px solid var(--red-t);outline-offset:4px}
 </section>
 <section class="sec" id="work">
 <div class="wrap">
-<h2 class="h2">Work</h2><p class="w-note">Writing samples appear in their original Arabic, with short English notes where context helps.</p>
+<h2 class="h2" id="work-h">Work</h2>
+<div class="tabs" id="workTabs"><a href="#selected-work" id="tab-sel">Selected Work</a><a href="#english-content" id="tab-eng">English Content</a></div>
+<div id="selected-work">
+<p class="w-note">Writing samples appear in their original Arabic, with short English notes where context helps.</p>
 <label class="search"><span class="sr">Search the work</span>
 <input autocomplete="off" enterkeyhint="search" id="q" placeholder="Search the work" type="search"/>
 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -707,15 +720,13 @@ Amazon Now و Amazon Bazaar
 خلوكم قريبين 👀
 #وفر_فلوسك_مع_أيمن</span></span><span class="c-body"><span class="c-brand">Waffir Flousak Ma’a Ayman</span><h4 class="c-title">Subscribe &amp; Save</h4></span></a></article></div></div><div class="dpanel" data-sec="s8" hidden=""><div class="d-h"><span class="d-n"><span class="num">08</span></span><h3>Corporate content &amp; PR</h3><button aria-label="Close folder" class="d-x" type="button">×</button></div><div aria-label="Filter by brand" class="chips" role="group"><button aria-pressed="true" class="chip" data-g="*" type="button">All <small class="num">2</small></button><button aria-pressed="false" class="chip" data-g="Saudi Electricity Company" type="button">Saudi Electricity Company <small class="num">1</small></button><button aria-pressed="false" class="chip" data-g="Brief overview" type="button">Brief overview <small class="num">1</small></button></div><div class="dgrid"><article class="card" data-g="Saudi Electricity Company"><a href="#w-B6"><span class="c-th"><img alt="" class="" decoding="async" height="2105" loading="lazy" src="../assets/sec-info.jpg" width="1488"/></span><span class="c-body"><span class="c-brand">Saudi Electricity Company</span><h4 class="c-title">Saudi Electricity Company – Change Makers exhibition</h4></span></a></article><article class="card brief" data-g="Brief overview" data-k="b-s8-1"><p class="b-flag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Brief overview · Details not available for display</p><h4 class="c-title">PR content for a technology organization</h4><dl class="b-kv"><div><dt>Sector</dt><dd>Technology</dd></div><div><dt>My role</dt><dd>Writing the content from scratch in Arabic and English.</dd></div><div><dt>Scope</dt><dd>Press release · Executive interview and its questions · PR articles.</dd></div></dl></article></div></div></div></div>
 </div>
-</section>
-<section aria-labelledby="english-h" class="sec" id="english">
-<div class="wrap">
-<h2 class="h2" id="english-h">English Samples</h2>
+<div id="english-content"><span id="english"></span><h3 class="tab-h">English Content</h3>
 <div class="es-g" id="english-wd"><h3>White Deer | Social Media &amp; Brand Story</h3>
 <article class="es-c"><h4>Collection Launch — English Adaptation</h4><div class="es-post"><p>The secret is out! 🤍🖤</p><p>After all the planning, preparation and excitement, we’re finally ready to share our first fragrance collection with you.</p><p>Come explore our scents, find the one that feels like you, and tell us what you think!</p><p>And what’s a visit without a little hospitality? ☕️</p><p>Sip your coffee. Try a scent. Enjoy the incense.<br/>We’d love to see you there! 🤍</p><p>📍 Prince Abdulilah Cultural Center<br/>🗓️ June 8, 2022</p></div><p class="es-l">Writing approach</p><p>The Arabic copy brings Saudi hospitality into the brand experience through familiar expressions and a rhythmic invitation. The English adaptation preserves that warmth and rhythm, using natural expressions that make the invitation accessible to an international audience.</p></article>
 <article class="es-c"><h4>English Brand Introduction</h4><p class="es-l">Context</p><p>In June 2022, White Deer participated in an exhibition at Prince Abdulilah Cultural Center in Sakaka. With international visitors attending, I prepared English introductory material to explain the perfume-making track and introduce White Deer, its story and identity.</p><div class="es-post" style="margin-top:20px"><p class="es-big">White Deer</p><p>A Saudi fragrance brand | Al Jouf, 2022</p><p>With a background in entrepreneurship and marketing, I turned my perfume-making training into a fragrance brand of my own: White Deer.</p><p>The brand began during the Made in Saudi project, supported by the Mohammed bin Salman SNAD Program in partnership with the King Abdulaziz Women’s Association for Social Development in Al Jouf. The perfume-making track combined professional training with hands-on production, leading to a public exhibition.</p><p>I developed White Deer from the initial concept, choosing its name, designing its logo and shaping its verbal and visual identity.</p><p>If scent is a word, perfume is poetry.</p><p>Founder: Malk Almarai</p></div></article>
 <article class="es-c"><h4>New Campaign Concept</h4><p class="es-l">Main creative idea:</p><p class="es-big">You already know their names. Now discover their scents.</p><p class="es-num num">1 · 2 · 3 · 4 · 5 · 6 · 7 · 8</p><p class="es-l">Social media execution:</p><div class="es-post"><p>“What's your perfume called?”<br/>“Four.”<br/>“No, I mean its name.”<br/>“That is its name.” 🤍</p></div><p class="es-l">Creative rationale:</p><p>The campaign turns White Deer’s numerical naming strategy into its central creative idea. The audience already knows the names; the discovery is in the scents.</p></article></div>
 <div class="es-g" id="english-editorial"><h3>Content Direction &amp; Editorial Work</h3><div class="es-two"><article class="es-c"><h4>Cloud-First. Kingdom-Ready.</h4><p>Speed matters. Our cloud solutions help organizations scale smarter and innovate faster.</p><p>Our platform speeds up multi-cloud migration while keeping it secure, agile and cost-effective, so Saudi enterprises can modernize without compromise.</p><p>Cloud computing, reimagined for Saudi ambition.</p></article><article class="es-c"><h4>Transforming Data Into Direction</h4><p>Every byte tells a story. We help Saudi businesses read it right.</p><p>With data modernization, advanced analytics and enterprise-wide AI, we turn data into insights that support growth, improve performance and show measurable results.</p><p>That’s how data becomes direction.</p></article><article class="es-c"><h4>Local Insight. Global Expertise.</h4><p>We don’t import solutions and rebrand them. We build Saudi-first technology to global standards.</p><p>Our technology speaks Arabic, but its impact is global.</p><p>We design our solutions here, for the challenges that matter here, from energy optimization to smart city infrastructure.</p><p>For us, localization is where innovation starts to matter.</p></article><article class="es-c"><h4>Engineering the Future Responsibly</h4><p>From green data centers to AI-powered efficiency, sustainability is part of every solution we build.</p><p>We believe technology should deliver growth, innovation and environmental responsibility in equal measure.</p><p>To us, that’s simply good engineering.</p></article></div><article class="es-c"><h4>Leadership Interview</h4><div class="es-qa"><p class="es-q">How would you describe your leadership philosophy?</p><p>It comes down to clarity, discipline and impact. Transformation succeeds when leaders set a high bar, empower their teams and stay accountable for measurable outcomes.</p><p>I focus on creating an environment where ambition, talent and innovation translate into national value, and where our people can lead with confidence.</p></div><div class="es-qa"><p class="es-q">How does your vision go beyond traditional IT services to support Saudi Arabia’s digital future?</p><p>We bring sector knowledge and global innovation together. That means AI-driven solutions, scalable cloud and localized digital platforms built for Vision 2030.</p><p>Our goal is to be at the center of digital growth in Saudi Arabia and the wider region.</p></div><details class="es-d"><summary>Read the full interview</summary><div class="es-qa"><p class="es-q">How do your core pillars translate into real client impact?</p><ul><li><b>AI and automation:</b> working more efficiently with advanced platforms.</li><li><b>Cloud:</b> secure, hybrid, AI-ready environments that follow Saudi regulations.</li><li><b>Digital engineering:</b> modernizing legacy systems.</li><li><b>Sustainability:</b> energy-efficient solutions that reduce carbon impact.</li><li><b>Industry expertise:</b> solutions shaped by experience in each sector.</li><li><b>Customer focus:</b> delivery measured by the value it creates.</li></ul><p>Our advantage is combining global innovation with local relevance, from Arabic-first user experience to compliance by design.</p></div><div class="es-qa"><p class="es-q">Where have you seen the strongest traction?</p><p>We have seen significant impact in three areas:</p><ul><li><b>Energy:</b> progress in efficiency, safety and sustainability.</li><li><b>Logistics and manufacturing:</b> cloud-first, AI-enabled supply chains.</li><li><b>Giga-projects:</b> digital platforms that support smart infrastructure.</li></ul></div><div class="es-qa"><p class="es-q">How do you view the Saudi digital market, and what opportunities and challenges lie ahead?</p><p>Saudi Arabia is leading one of the world’s most ambitious digital transformations.</p><p>The opportunities are in giga-projects, the public sector and the many small and medium-sized enterprises that need advanced digital capabilities. The challenges are talent gaps, data protection requirements and cybersecurity risks.</p><p>We address them by working with universities, building compliance in from the start and putting Saudi talent first.</p></div><div class="es-qa"><p class="es-q">What are your strategic priorities?</p><ul><li>Developing more Saudi digital talent.</li><li>Growing in government, financial services and energy.</li><li>Investing in AI-native platforms.</li><li>Giving smaller businesses digital solutions that grow with them.</li><li>Making digital engineering more sustainable.</li></ul><p>Our aim is to help Saudi Arabia become the region’s largest digital economy and a global innovation hub.</p></div></details></article><article class="es-c"><h4>Sample Press Release</h4><p class="attr" style="border:0;padding:0;margin-bottom:12px">Based on a published press release. Names and identifying details have been changed to protect client confidentiality.</p><p class="es-q">[Technology Company] and [Exhibition Design Company] Join Forces to Make Museums Easier to Explore</p><p><b>[City], [Date]</b> — [Technology Company] and [Exhibition Design Company] have agreed to work together on digital experiences for museums and cultural sites. They signed a memorandum of understanding (MoU) at an industry event.</p><p>The agreement brings two kinds of experience to the same table. [Technology Company] builds digital and AI solutions, while [Exhibition Design Company] plans exhibitions and how visitors move through them.</p><p>Together, they plan to support the whole visit, from booking a ticket to exploring the galleries: audio guides in several languages, interactive displays and clear information for visitors who need extra support.</p><p>“People come to a museum for the stories behind what they see,” said the CEO of [Technology Company]. “With this partner beside us, we can use technology to tell those stories well, without letting it get in the way.”</p><p>The companies also intend to develop AI-based tools that make it easier and more affordable for museum teams to keep their content up to date.</p></article></div>
+</div>
 </div>
 </section>
 <section class="sec contact" id="contact">
@@ -839,7 +850,7 @@ Amazon Now و Amazon Bazaar
   const navLinks = $$('.nav a[href]');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
-    ['home', 'about', 'milestones', 'work', 'english', 'contact'].forEach(id => io.observe(document.getElementById(id)));
+    ['home', 'about', 'milestones', 'work', 'contact'].forEach(id => io.observe(document.getElementById(id)));
   }
 
   /* العداد */
@@ -1063,6 +1074,52 @@ Amazon Now و Amazon Bazaar
 })();
 </script>
 <script>
+/* تبويبا الأعمال: Selected Work وEnglish Content. الرابط المباشر ‎#english-content يفتح الثاني، والقديم ‎#english مثله */
+(() => {
+  const tabs = [...document.querySelectorAll('#workTabs a')], panes = tabs.map(t => document.getElementById(t.hash.slice(1)));
+  const ENG = ['english-content', 'english', 'english-wd', 'english-editorial'];
+  const box = document.getElementById('workTabs'), head = document.getElementById('work-h');
+  box.setAttribute('role', 'tablist'); box.setAttribute('aria-labelledby', 'work-h');
+  document.querySelector('.tab-h').hidden = true;
+  const pick = n => {
+    tabs.forEach((t, i) => { const on = i === n; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; panes[i].hidden = !on; });
+    if (n === 0) dispatchEvent(new Event('resize'));
+  };
+  tabs.forEach((t, i) => {
+    t.setAttribute('role', 'tab'); t.setAttribute('aria-controls', panes[i].id);
+    panes[i].setAttribute('role', 'tabpanel'); panes[i].setAttribute('aria-labelledby', t.id);
+  });
+  const go = n => { pick(n); history.replaceState(history.state, '', tabs[n].hash); };
+  box.addEventListener('click', e => {
+    const n = tabs.indexOf(e.target.closest('a'));
+    if (n < 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault(); go(n);
+  });
+  box.addEventListener('keydown', e => {
+    const c = tabs.indexOf(document.activeElement); if (c < 0) return;
+    const n = { ArrowRight: 1 - c, ArrowLeft: 1 - c, Home: 0, End: 1, ' ': c }[e.key];
+    if (n === undefined) return;
+    e.preventDefault(); go(n); tabs[n].focus({ preventScroll: true });
+  });
+  const land = first => {
+    const h = location.hash.slice(1), n = ENG.includes(h) ? 1 : h === 'selected-work' ? 0 : -1;
+    if (n < 0) return false;
+    pick(n);
+    const to = /^english-(wd|editorial)$/.test(h) ? document.getElementById(h) : head;
+    requestAnimationFrame(() => to.scrollIntoView({ block: 'start', behavior: first ? 'instant' : 'auto' }));
+    return true;
+  };
+  pick(0);
+  if (land(true)) {
+    /* الصور والخط تغيّر الارتفاع بعد التحميل: نثبّت المكان مرة ثانية إذا الزائر ما حرّك الصفحة */
+    let moved = false; const stop = () => { moved = true; };
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, stop, { once: true, passive: true }));
+    addEventListener('load', () => setTimeout(() => { if (!moved) land(true); }, 60));
+  }
+  addEventListener('hashchange', () => land(false));
+})();
+</script>
+<script>
 /* اللغة: الاختيار ينحفظ، والمفتاح يوصّل لنفس العمل أو القسم في النسخة الثانية */
 (() => {
   const links = document.querySelectorAll('.lang a[hreflang]');
@@ -1070,7 +1127,7 @@ Amazon Now و Amazon Bazaar
     const v = document.querySelector('article.view:not([hidden])');
     if (v) return '#' + v.id;
     const on = document.querySelector('.nav a.on'), h = on ? on.getAttribute('href') : '';
-    return h && h !== '#home' && h !== '#english' ? h : '';
+    return h && h !== '#home' ? h : '';
   };
   const sync = () => links.forEach(a => { if (!a.dataset.base) a.dataset.base = a.getAttribute('href'); a.setAttribute('href', a.dataset.base + spot()); });
   links.forEach(a => {
